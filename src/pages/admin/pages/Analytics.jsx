@@ -141,7 +141,12 @@ export default function Analytics() {
                                     height={80}
                                 />
                                 <YAxis tick={{ fontSize: 12 }} />
-                                <Tooltip />
+                                <Tooltip
+                                    // keep long course names inside the plot area on small screens
+                                    // (100% = chart width; minus 60px Y-axis and 20px right margin)
+                                    wrapperStyle={{ maxWidth: "min(320px, calc(100% - 80px))" }}
+                                    contentStyle={{ whiteSpace: "normal", overflowWrap: "anywhere" }}
+                                />
                                 <Legend />
                                 <Bar dataKey="enrollments" fill="#82ca9d" name="Enrollments" />
                             </BarChart>
