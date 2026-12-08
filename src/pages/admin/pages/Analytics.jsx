@@ -13,6 +13,14 @@ import {
 } from "recharts";
 import { getAnalytics } from "../../../services/admin.api";
 
+// Recharts' default tooltip is a white box that inherits the page text colour,
+// so in dark mode the label is light-on-white. Use the theme's colours instead.
+const tooltipContentStyle = {
+    backgroundColor: "var(--color-base-100)",
+    color: "var(--color-base-content)",
+    borderColor: "var(--color-base-300)",
+};
+
 export default function Analytics() {
     const [data, setData] = useState(null);
     const [loading, setLoading] = useState(true);
@@ -109,7 +117,7 @@ export default function Analytics() {
                                 height={60}
                             />
                             <YAxis tick={{ fontSize: 12 }} />
-                            <Tooltip />
+                            <Tooltip contentStyle={tooltipContentStyle} />
                             <Legend />
                             <Line
                                 type="monotone"
@@ -145,7 +153,7 @@ export default function Analytics() {
                                     // keep long course names inside the plot area on small screens
                                     // (100% = chart width; minus 60px Y-axis and 20px right margin)
                                     wrapperStyle={{ maxWidth: "min(320px, calc(100% - 80px))" }}
-                                    contentStyle={{ whiteSpace: "normal", overflowWrap: "anywhere" }}
+                                    contentStyle={{ ...tooltipContentStyle, whiteSpace: "normal", overflowWrap: "anywhere" }}
                                 />
                                 <Legend />
                                 <Bar dataKey="enrollments" fill="#82ca9d" name="Enrollments" />
